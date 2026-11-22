@@ -23,21 +23,22 @@ const STEPS = [
 
 export function ApproachSection() {
   return (
-    <section id="approach" aria-labelledby="approach-heading" className="studio-section" style={{ background: "var(--cream)", borderTop: "1px solid var(--line)", borderBottom: "1px solid var(--line)" }}>
+    <section id="approach" aria-labelledby="approach-heading" className="studio-section rule-top">
       <div className="studio-wrap">
         <p className="kicker">03 — Approach</p>
         <h2 id="approach-heading" className="display" style={{ fontSize: "clamp(2.1rem, 4.5vw, 3.5rem)", maxWidth: "12ch" }}>
           How an engagement runs
         </h2>
-        <div className="grid md:grid-cols-2 lg:grid-cols-4" style={{ gap: "1.5rem", marginTop: "2.25rem" }}>
-          {STEPS.map((step) => (
-            <article key={step.index} style={{ borderTop: "1px solid var(--accent)", paddingTop: "1rem" }}>
-              <p style={{ margin: 0, fontFamily: "var(--font-display)", fontWeight: 700, color: "var(--accent)" }}>{step.index}</p>
-              <h3 className="display" style={{ fontSize: "1.45rem", marginTop: "0.65rem" }}>{step.title}</h3>
+        <ol className="lap">
+          {STEPS.map((step, i) => (
+            <li key={step.index} className="lap-step">
+              <span className="lap-mark" aria-hidden="true" />
+              <p className="lap-index">{i === STEPS.length - 1 ? `${step.index} — FINISH` : step.index}</p>
+              <h3 className="display" style={{ fontSize: "1.45rem", marginTop: "0.5rem" }}>{step.title}</h3>
               <p className="lede" style={{ marginTop: "0.65rem", fontSize: "0.98rem" }}>{step.body}</p>
-            </article>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );

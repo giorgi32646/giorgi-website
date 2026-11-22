@@ -109,7 +109,7 @@ export function InquirySelect({
         }}
       >
         <span>{selected?.label ?? placeholder}</span>
-        <span aria-hidden="true" style={{ color: "#0080ff", fontSize: "0.8rem" }}>{open ? "–" : "+"}</span>
+        <span aria-hidden="true" style={{ color: "#d36cf2", fontSize: "0.8rem" }}>{open ? "–" : "+"}</span>
       </button>
       {open && createPortal(
         <ul
@@ -126,7 +126,7 @@ export function InquirySelect({
             margin: 0,
             padding: "0.3rem",
             listStyle: "none",
-            background: "#0A0E1A",
+            background: "#07051a",
             border: "1px solid rgba(255,255,255,0.18)",
             maxHeight: 280,
             overflowY: "auto",
@@ -147,7 +147,7 @@ export function InquirySelect({
                     border: "none",
                     cursor: "pointer",
                     padding: "0.7rem 0.75rem",
-                    background: highlighted ? "#0080FF" : "transparent",
+                    background: highlighted ? "#d36cf2" : "transparent",
                     color: "#FFFFFF",
                     fontFamily: "var(--font-body)",
                     fontSize: "0.98rem",

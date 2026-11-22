@@ -2,7 +2,7 @@ import type { PricingTier } from "../../../lib/services-catalog";
 
 export function PricingCard({ tier }: { tier: PricingTier }) {
   return (
-    <article style={{ borderTop: "2px solid var(--accent)", background: "#101624", padding: "1.15rem", display: "flex", flexDirection: "column", gap: "0.7rem" }}>
+    <article style={{ borderTop: "2px solid var(--accent)", background: "#100b26", padding: "1.15rem", display: "flex", flexDirection: "column", gap: "0.7rem" }}>
       <p className="kicker" style={{ margin: 0 }}>{tier.level}</p>
       <h3 className="display" style={{ fontSize: "1.35rem" }}>{tier.range}</h3>
       <p className="lede" style={{ fontSize: "0.95rem" }}>{tier.scope}</p>

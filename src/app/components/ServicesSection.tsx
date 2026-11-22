@@ -4,7 +4,7 @@ import { CategoryCard } from "./services/CategoryCard";
 
 export function ServicesSection() {
   return (
-    <section id="services" aria-labelledby="services-heading" className="studio-section" style={{ borderTop: "1px solid var(--line)" }}>
+    <section id="services" aria-labelledby="services-heading" className="studio-section rule-top">
       <div className="studio-wrap">
         <p className="kicker">02 — Services</p>
         <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "1rem", alignItems: "end", marginBottom: "1.4rem" }}>

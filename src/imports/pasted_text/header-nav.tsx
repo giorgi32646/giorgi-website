@@ -25,7 +25,7 @@
                 width: "34px",
                 height: "34px",
                 borderRadius: "8px",
-                background: "linear-gradient(135deg, #0080FF, #4DA6FF)",
+                background: "linear-gradient(135deg, #d36cf2, #3f46dc)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -106,8 +106,8 @@
                           position: "absolute",
                           inset: 0,
                           borderRadius: "9999px",
-                          background: "rgba(0,128,255,0.2)",
-                          border: "1px solid rgba(0,128,255,0.35)",
+                          background: "rgba(211, 108, 242,0.2)",
+                          border: "1px solid rgba(211, 108, 242,0.35)",
                           zIndex: -1,
                         }}
                         transition={{ type: "spring", stiffness: 380, damping: 34 }}
@@ -125,21 +125,21 @@
             {!isMobile && (
               <motion.a
                 href={MAILTO}
-                whileHover={{ scale: 1.04, boxShadow: "0 0 22px rgba(0,128,255,0.45)" }}
+                whileHover={{ scale: 1.04, boxShadow: "0 0 22px rgba(211, 108, 242,0.45)" }}
                 whileTap={{ scale: 0.97 }}
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
                   gap: "0.375rem",
                   padding: "0.5rem 1.125rem",
-                  background: "#0080FF",
+                  background: "#d36cf2",
                   color: "#fff",
                   borderRadius: "9999px",
                   fontFamily: "DM Sans, sans-serif",
                   fontSize: "0.875rem",
                   fontWeight: 600,
                   textDecoration: "none",
-                  boxShadow: "0 0 16px rgba(0,128,255,0.25)",
+                  boxShadow: "0 0 16px rgba(211, 108, 242,0.25)",
                 }}
               >
                 {CTA_TEXT}

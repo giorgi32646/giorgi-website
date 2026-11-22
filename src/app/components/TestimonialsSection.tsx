@@ -39,7 +39,7 @@ export function TestimonialsSection() {
       id="testimonials"
       aria-labelledby="testimonials-heading"
       style={{
-        background: "linear-gradient(180deg, #0A0E1A 0%, #0B1018 50%, #0A0E1A 100%)",
+        background: "linear-gradient(180deg, #07051a 0%, #0B1018 50%, #07051a 100%)",
         padding: "96px 0 112px",
       }}
     >
@@ -52,7 +52,7 @@ export function TestimonialsSection() {
         >
           <p
             style={{
-              color: "#0080FF",
+              color: "#d36cf2",
               fontSize: "0.75rem",
               fontWeight: 600,
               letterSpacing: "0.18em",
@@ -96,7 +96,7 @@ export function TestimonialsSection() {
                 transition: "border-color 0.25s, background 0.25s",
               }}
               onMouseEnter={(e) => {
-                (e.currentTarget as HTMLElement).style.borderColor = "rgba(0,128,255,0.2)";
+                (e.currentTarget as HTMLElement).style.borderColor = "rgba(211, 108, 242,0.2)";
                 (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.045)";
               }}
               onMouseLeave={(e) => {
@@ -111,7 +111,7 @@ export function TestimonialsSection() {
                   fontFamily: "Georgia, serif",
                   fontSize: "3rem",
                   lineHeight: 1,
-                  color: "#0080FF",
+                  color: "#d36cf2",
                   opacity: 0.5,
                   marginBottom: "12px",
                   userSelect: "none",
@@ -144,8 +144,8 @@ export function TestimonialsSection() {
                     width: "38px",
                     height: "38px",
                     borderRadius: "50%",
-                    background: "rgba(0,128,255,0.15)",
-                    border: "1px solid rgba(0,128,255,0.3)",
+                    background: "rgba(211, 108, 242,0.15)",
+                    border: "1px solid rgba(211, 108, 242,0.3)",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
@@ -155,7 +155,7 @@ export function TestimonialsSection() {
                 >
                   <span
                     style={{
-                      color: "#0080FF",
+                      color: "#d36cf2",
                       fontSize: "0.75rem",
                       fontWeight: 700,
                       fontFamily: "'Syne', sans-serif",

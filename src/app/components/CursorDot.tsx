@@ -57,7 +57,7 @@ export function CursorDot() {
           el.style.backdropFilter                = `blur(${6 + blur}px) saturate(1.4)`;
           (el.style as CSSStyleDeclaration & { webkitBackdropFilter: string }).webkitBackdropFilter = `blur(${6 + blur}px) saturate(1.4)`;
           el.style.border                        = `1px solid rgba(255,255,255,${0.18 * opacity})`;
-          el.style.boxShadow                     = `inset 0 0 12px rgba(0,128,255,${0.08 * opacity}), 0 0 0 1px rgba(0,128,255,${0.1 * opacity})`;
+          el.style.boxShadow                     = `inset 0 0 12px rgba(211, 108, 242,${0.08 * opacity}), 0 0 0 1px rgba(211, 108, 242,${0.1 * opacity})`;
         }
       });
     };
@@ -139,7 +139,7 @@ export function CursorDot() {
             backdropFilter: `blur(${6 + blur}px) saturate(1.4)`,
             WebkitBackdropFilter: `blur(${6 + blur}px) saturate(1.4)`,
             border: `1px solid rgba(255,255,255,${0.18 * opacity})`,
-            boxShadow: `inset 0 0 12px rgba(0,128,255,${0.08 * opacity}), 0 0 0 1px rgba(0,128,255,${0.1 * opacity})`,
+            boxShadow: `inset 0 0 12px rgba(211, 108, 242,${0.08 * opacity}), 0 0 0 1px rgba(211, 108, 242,${0.1 * opacity})`,
             pointerEvents: "none",
             zIndex: 9999 - i,
             willChange: "transform, opacity",

@@ -6,7 +6,7 @@ import { XIcon } from "./XIcon";
 
 export function ContactSection() {
   return (
-    <section id="contact" aria-labelledby="contact-heading" className="studio-section" style={{ borderTop: "1px solid var(--line)" }}>
+    <section id="contact" aria-labelledby="contact-heading" className="studio-section rule-top">
       <div className="studio-wrap">
         <div className="grid lg:grid-cols-12" style={{ gap: "2.5rem" }}>
           <motion.div className="lg:col-span-5" initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.45 }}>

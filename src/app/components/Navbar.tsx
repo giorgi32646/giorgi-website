@@ -31,6 +31,24 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [mobileOpen]);
+
   const isLinkActive = (href: string) =>
     href === "/services" ? location.pathname.startsWith("/services") : location.pathname === href;
 
@@ -52,9 +70,9 @@ export function Navbar() {
           left: 0,
           right: 0,
           zIndex: 50,
-          background: scrolled ? "rgba(10,14,26,0.9)" : "transparent",
-          backdropFilter: scrolled ? "blur(16px)" : "none",
-          WebkitBackdropFilter: scrolled ? "blur(16px)" : "none",
+          background: mobileOpen ? "var(--paper)" : scrolled ? "rgba(8, 6, 26, 0.9)" : "transparent",
+          backdropFilter: scrolled && !mobileOpen ? "blur(16px)" : "none",
+          WebkitBackdropFilter: scrolled && !mobileOpen ? "blur(16px)" : "none",
           borderBottom: scrolled ? "1px solid var(--line)" : "1px solid transparent",
           transition: "background 0.25s, border-color 0.25s",
         }}
@@ -69,12 +87,20 @@ export function Navbar() {
             aria-label="Giorgi Lortkipanidze — home"
             style={{
               display: "flex",
-              alignItems: "baseline",
-              gap: "0.55rem",
+              alignItems: "center",
+              gap: "0.6rem",
               textDecoration: "none",
               color: "var(--ink)",
             }}
           >
+            <span
+              aria-hidden="true"
+              style={{
+                width: 8,
+                height: 8,
+                background: "var(--accent)",
+              }}
+            />
             <span style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: isMobile ? "0.95rem" : "0.82rem", letterSpacing: "0.14em", textTransform: "uppercase" }}>
               The Giorgi Lortki
             </span>
@@ -155,9 +181,9 @@ export function Navbar() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.18 }}
-              style={{ background: "var(--paper)", borderBottom: "1px solid var(--line)" }}
+              style={{ background: "var(--paper)", height: "calc(100dvh - 72px)", overflowY: "auto", overscrollBehavior: "contain" }}
             >
-              <div className="studio-wrap" style={{ display: "flex", flexDirection: "column", padding: "0.5rem 0 1.25rem" }}>
+              <div className="studio-wrap" style={{ display: "flex", flexDirection: "column", minHeight: "100%", padding: "0.5rem 0 calc(1.5rem + env(safe-area-inset-bottom))" }}>
                 {NAV_LINKS.map((link) => (
                   <Link
                     key={link.href}
@@ -176,9 +202,12 @@ export function Navbar() {
                     {link.label}
                   </Link>
                 ))}
-                <Link to="/book" onClick={() => setMobileOpen(false)} className="btn btn-ink" style={{ marginTop: "1rem" }}>
+                <Link to="/book" onClick={() => setMobileOpen(false)} className="btn btn-ink" style={{ marginTop: "1.5rem" }}>
                   Book a call
                 </Link>
+                <p className="kicker" style={{ marginTop: "auto", paddingTop: "2rem", marginBottom: 0 }}>
+                  thegiorgilortki@gmail.com · Tbilisi
+                </p>
               </div>
             </motion.div>
           )}

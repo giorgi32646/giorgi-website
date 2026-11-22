@@ -12,12 +12,12 @@ const FALLBACK_EMAIL = "thegiorgilortki@gmail.com";
 const CAL_NAMESPACE = "booking";
 
 const BRAND = {
-  bg: "#0A0E1A",
-  surface: "#101624",
-  surfaceRaised: "#12182A",
+  bg: "#07051a",
+  surface: "#100b26",
+  surfaceRaised: "#160f33",
   border: "rgba(255,255,255,0.1)",
   borderStrong: "rgba(255,255,255,0.22)",
-  accent: "#0080FF",
+  accent: "#d36cf2",
   text: "#F4F7FB",
   textMuted: "#9AA3B5",
 };

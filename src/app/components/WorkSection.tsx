@@ -34,7 +34,7 @@ const PROJECTS = [
 
 export function WorkSection() {
   return (
-    <section id="work" aria-labelledby="work-heading" className="studio-section" style={{ paddingTop: 0 }}>
+    <section id="work" aria-labelledby="work-heading" className="studio-section" style={{ paddingTop: "3rem" }}>
       <div className="studio-wrap">
         <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.45 }}>
           <p className="kicker">01 — Selected work</p>
@@ -46,48 +46,40 @@ export function WorkSection() {
           </p>
         </motion.div>
 
-        <div style={{ marginTop: "2.5rem", borderTop: "1px solid var(--ink)" }}>
+        <div style={{ marginTop: "2.5rem", borderTop: "1px solid var(--line-strong)" }}>
           {PROJECTS.map((project, i) => (
             <motion.article
               key={project.id}
+              className="work-row"
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: i * 0.05 }}
               aria-label={`${project.title} — ${project.category}`}
-              style={{ padding: "2rem 0", borderBottom: "1px solid var(--line)" }}
             >
-              <div className="grid lg:grid-cols-12" style={{ gap: "1.25rem 2rem" }}>
-                <div className="lg:col-span-3" style={{ display: "flex", justifyContent: "space-between", gap: "1rem" }}>
-                  <p style={{ margin: 0, fontFamily: "var(--font-mono)", fontSize: "0.75rem", color: "var(--accent)" }}>
-                    0{i + 1}{i === 0 ? " · Featured" : ""}
-                  </p>
-                  <p className="lg:hidden" style={{ margin: 0, fontFamily: "var(--font-mono)", fontSize: "0.75rem", color: "var(--faint)" }}>
-                    {project.year}
-                  </p>
-                </div>
-                <div className="lg:col-span-6">
-                  <h3 className="display" style={{ fontSize: "clamp(1.8rem, 3vw, 2.6rem)" }}>{project.title}</h3>
-                  <p style={{ margin: "0.55rem 0 0", fontFamily: "var(--font-mono)", fontSize: "0.75rem", letterSpacing: "0.04em", color: "var(--muted)" }}>
-                    Own product · {project.category}
-                  </p>
-                  <p className="lede" style={{ marginTop: "0.9rem", fontSize: "1rem", maxWidth: "40rem" }}>{project.description}</p>
-                  <p style={{ margin: "1rem 0 0", color: "var(--ink-soft)", fontSize: "0.9rem", lineHeight: 1.7 }}>
-                    {project.tags.join("  /  ")}
-                  </p>
-                  <a
-                    href="mailto:thegiorgilortki@gmail.com"
-                    aria-label={`Ask Giorgi about ${project.title}`}
-                    className="inline-flex items-center gap-1.5"
-                    style={{ marginTop: "1.1rem", color: "var(--accent)", fontWeight: 560, textDecoration: "none" }}
-                  >
-                    Ask me about this project <ArrowUpRight size={15} aria-hidden="true" />
-                  </a>
-                </div>
-                <p className="hidden lg:block lg:col-span-3" style={{ margin: 0, textAlign: "right", fontFamily: "var(--font-mono)", fontSize: "0.75rem", color: "var(--faint)" }}>
-                  {project.year}
-                </p>
+              <p className="work-pos" aria-hidden="true" style={{ margin: 0 }}>
+                {String(i + 1).padStart(2, "0")}
+              </p>
+              <div>
+                <h3 className="display" style={{ fontSize: "clamp(1.8rem, 3vw, 2.6rem)" }}>{project.title}</h3>
+                <p className="lede" style={{ marginTop: "0.9rem", fontSize: "1rem", maxWidth: "38rem" }}>{project.description}</p>
+                <a
+                  href="mailto:thegiorgilortki@gmail.com"
+                  aria-label={`Ask Giorgi about ${project.title}`}
+                  className="inline-flex items-center gap-1.5"
+                  style={{ marginTop: "1.1rem", color: "var(--ink)", fontWeight: 560, textDecoration: "underline", textUnderlineOffset: "4px", textDecorationColor: "var(--accent)" }}
+                >
+                  Ask me about this project <ArrowUpRight size={15} aria-hidden="true" />
+                </a>
               </div>
+              <dl className="work-meta" style={{ margin: 0 }}>
+                <dt>Type</dt>
+                <dd>Own product · {project.category}</dd>
+                <dt>Year</dt>
+                <dd>{project.year}</dd>
+                <dt>Stack</dt>
+                <dd>{project.tags.join(", ")}</dd>
+              </dl>
             </motion.article>
           ))}
         </div>

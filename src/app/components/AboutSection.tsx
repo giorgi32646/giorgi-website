@@ -14,7 +14,7 @@ const STATS = [
 
 export function AboutSection() {
   return (
-    <section id="about" aria-labelledby="about-heading" className="studio-section">
+    <section id="about" aria-labelledby="about-heading" className="studio-section rule-top">
       <div className="studio-wrap">
         <div className="grid lg:grid-cols-12" style={{ gap: "2.5rem" }}>
           <motion.div className="lg:col-span-7" initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.45 }}>
@@ -41,7 +41,7 @@ export function AboutSection() {
               {STATS.map((stat) => (
                 <div key={stat.label} style={{ display: "flex", justifyContent: "space-between", gap: "1rem", alignItems: "baseline", padding: "1.1rem 0", borderBottom: "1px solid var(--line)" }}>
                   <dt style={{ fontFamily: "var(--font-body)", color: "var(--muted)", fontSize: "0.95rem" }}>{stat.label}</dt>
-                  <dd className="display" style={{ margin: 0, fontSize: "2rem", color: "var(--accent)" }}>{stat.value}</dd>
+                  <dd className="display" style={{ margin: 0, fontSize: "2.2rem", fontFamily: "var(--font-mono)", fontWeight: 600 }}>{stat.value}</dd>
                 </div>
               ))}
             </dl>

@@ -12,7 +12,7 @@
                 fontFamily: "DM Sans, sans-serif",
                 fontSize: "0.75rem",
                 fontWeight: 600,
-                color: "#0080FF",
+                color: "#d36cf2",
                 letterSpacing: "0.15em",
                 textTransform: "uppercase",
                 marginBottom: "0.75rem",
@@ -34,7 +34,7 @@
               {HEADLINE}{" "}
               <span
                 style={{
-                  background: "linear-gradient(135deg, #0080FF, #4DA6FF)",
+                  background: "linear-gradient(135deg, #d36cf2, #3f46dc)",
                   WebkitBackgroundClip: "text",
                   WebkitTextFillColor: "transparent",
                   backgroundClip: "text",
@@ -103,7 +103,7 @@
                   background: "rgba(17,23,41,0.6)",
                   backdropFilter: "blur(16px)",
                   WebkitBackdropFilter: "blur(16px)",
-                  border: "1px solid rgba(0,128,255,0.15)",
+                  border: "1px solid rgba(211, 108, 242,0.15)",
                   borderRadius: "1.25rem",
                   padding: "2.5rem",
                   display: "flex",
@@ -143,7 +143,7 @@
                       width: "100%",
                       padding: "0.875rem 1rem",
                       background: "rgba(255,255,255,0.04)",
-                      border: `1px solid ${errors.message ? "#d4183d" : "rgba(0,128,255,0.2)"}`,
+                      border: `1px solid ${errors.message ? "#d4183d" : "rgba(211, 108, 242,0.2)"}`,
                       borderRadius: "0.75rem",
                       color: "#F5F7FA",
                       fontFamily: "DM Sans, sans-serif",
@@ -154,11 +154,11 @@
                       boxSizing: "border-box",
                     }}
                     onFocus={(e) => {
-                      (e.target as HTMLElement).style.borderColor = "#0080FF";
-                      (e.target as HTMLElement).style.boxShadow = "0 0 0 3px rgba(0,128,255,0.15)";
+                      (e.target as HTMLElement).style.borderColor = "#d36cf2";
+                      (e.target as HTMLElement).style.boxShadow = "0 0 0 3px rgba(211, 108, 242,0.15)";
                     }}
                     onBlur={(e) => {
-                      (e.target as HTMLElement).style.borderColor = errors.message ? "#d4183d" : "rgba(0,128,255,0.2)";
+                      (e.target as HTMLElement).style.borderColor = errors.message ? "#d4183d" : "rgba(211, 108, 242,0.2)";
                       (e.target as HTMLElement).style.boxShadow = "none";
                     }}
                   />
@@ -199,7 +199,7 @@
                 <motion.button
                   type="submit"
                   disabled={status === "sending"}
-                  whileHover={status !== "sending" ? { scale: 1.02, boxShadow: "0 0 30px rgba(0,128,255,0.45)" } : {}}
+                  whileHover={status !== "sending" ? { scale: 1.02, boxShadow: "0 0 30px rgba(211, 108, 242,0.45)" } : {}}
                   whileTap={status !== "sending" ? { scale: 0.98 } : {}}
                   style={{
                     display: "flex",
@@ -207,7 +207,7 @@
                     justifyContent: "center",
                     gap: "0.5rem",
                     padding: "1rem",
-                    background: status === "sending" ? "rgba(0,128,255,0.5)" : "#0080FF",
+                    background: status === "sending" ? "rgba(211, 108, 242,0.5)" : "#d36cf2",
                     color: "#F5F7FA",
                     border: "none",
                     borderRadius: "0.75rem",
@@ -215,7 +215,7 @@
                     fontSize: "1rem",
                     fontWeight: 600,
                     cursor: status === "sending" ? "not-allowed" : "pointer",
-                    boxShadow: "0 0 20px rgba(0,128,255,0.25)",
+                    boxShadow: "0 0 20px rgba(211, 108, 242,0.25)",
                     transition: "background 0.2s ease",
                   }}
                 >
@@ -263,7 +263,7 @@
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  whileHover={{ scale: 1.1, borderColor: "rgba(0,128,255,0.5)" }}
+                  whileHover={{ scale: 1.1, borderColor: "rgba(211, 108, 242,0.5)" }}
                   whileTap={{ scale: 0.95 }}
                   style={{
                     display: "flex",
@@ -271,7 +271,7 @@
                     gap: "0.5rem",
                     padding: "0.625rem 1rem",
                     background: "rgba(17,23,41,0.8)",
-                    border: "1px solid rgba(0,128,255,0.2)",
+                    border: "1px solid rgba(211, 108, 242,0.2)",
                     borderRadius: "0.75rem",
                     color: "#8A93A6",
                     textDecoration: "none",

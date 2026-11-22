@@ -2,43 +2,43 @@
 
 :root {
   --font-size: 16px;
-  --background: #0a0e1a;
-  --foreground: #f4f7fb;
-  --card: #101624;
-  --card-foreground: #f4f7fb;
-  --popover: #101624;
-  --popover-foreground: #f4f7fb;
-  --primary: #0080ff;
+  --background: #07051a;
+  --foreground: #f6f1ff;
+  --card: #100b26;
+  --card-foreground: #f6f1ff;
+  --popover: #100b26;
+  --popover-foreground: #f6f1ff;
+  --primary: #d36cf2;
   --primary-foreground: #ffffff;
-  --secondary: #12182a;
-  --secondary-foreground: #f4f7fb;
-  --muted: #12182a;
-  --muted-foreground: #9aa3b5;
-  --accent: #12182a;
-  --accent-foreground: #f4f7fb;
+  --secondary: #160f33;
+  --secondary-foreground: #f6f1ff;
+  --muted: #160f33;
+  --muted-foreground: #a89cc8;
+  --accent: #160f33;
+  --accent-foreground: #f6f1ff;
   --destructive: #e11d48;
   --destructive-foreground: #ffffff;
-  --border: rgba(255, 255, 255, 0.1);
-  --input: rgba(255, 255, 255, 0.1);
+  --border: rgba(196, 160, 255, 0.14);
+  --input: rgba(196, 160, 255, 0.14);
   --input-background: transparent;
-  --switch-background: #243049;
+  --switch-background: #2d2052;
   --font-weight-medium: 500;
   --font-weight-normal: 400;
-  --ring: #0080ff;
+  --ring: #d36cf2;
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
   --radius: 0.625rem;
-  --sidebar: #0C1220;
+  --sidebar: #0b0820;
   --sidebar-foreground: #F5F7FA;
-  --sidebar-primary: #0080ff;
+  --sidebar-primary: #d36cf2;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #141828;
+  --sidebar-accent: #160f33;
   --sidebar-accent-foreground: #F5F7FA;
   --sidebar-border: rgba(255, 255, 255, 0.08);
-  --sidebar-ring: #0080ff;
+  --sidebar-ring: #d36cf2;
 }
 
 .dark {
@@ -129,16 +129,16 @@
     @apply bg-background text-foreground;
     min-height: 100vh;
     font-family: "DM Sans", sans-serif;
-    background: #0a0e1a;
+    background: #07051a;
   }
 
   html, body, #root {
-    background-color: #0a0e1a;
-    color: #f4f7fb;
+    background-color: #07051a;
+    color: #f6f1ff;
   }
 
   :focus-visible {
-    outline: 2px solid #0080ff;
+    outline: 2px solid #d36cf2;
     outline-offset: 3px;
     border-radius: 2px;
   }
@@ -155,7 +155,7 @@
 
   /* Placeholder text color */
   ::placeholder {
-    color: #6d778c;
+    color: #6f6492;
     opacity: 1;
   }
 

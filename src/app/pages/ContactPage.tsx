@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import { Seo } from "../components/Seo";
 import { pageByPath } from "../../lib/seo";
+import { track } from "../../lib/analytics";
 import { ContactSection } from "../components/ContactSection";
 import { Mail, Clock, MessageSquare, Zap, Shield, CalendarDays } from "lucide-react";
 
@@ -71,6 +72,7 @@ export function ContactPage() {
                   href={channel.href}
                   target={channel.href.startsWith("http") ? "_blank" : undefined}
                   rel={channel.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                  onClick={channel.href === "/book" ? () => track("click_book_call", { location: "contact_page" }) : undefined}
                   style={{ textDecoration: "none", color: "inherit", borderTop: "1px solid var(--ink)", paddingTop: "0.9rem" }}
                 >
                   <Icon size={16} aria-hidden="true" style={{ color: "var(--accent)" }} />

@@ -4,16 +4,17 @@ import { FacebookIcon } from "./FacebookIcon";
 import { InstagramIcon } from "./InstagramIcon";
 import { XIcon } from "./XIcon";
 
-export function ContactSection() {
+export function ContactSection({ asPageTitle = false }: { asPageTitle?: boolean }) {
+  const Heading = asPageTitle ? "h1" : "h2";
   return (
     <section id="contact" aria-labelledby="contact-heading" className="studio-section rule-top">
       <div className="studio-wrap">
         <div className="grid lg:grid-cols-12" style={{ gap: "2.5rem" }}>
           <motion.div className="lg:col-span-5" initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.45 }}>
             <p className="kicker">05 — Contact</p>
-            <h2 id="contact-heading" className="display" style={{ fontSize: "clamp(2.4rem, 5vw, 4.2rem)" }}>
+            <Heading id="contact-heading" className="display" style={{ fontSize: "clamp(2.4rem, 5vw, 4.2rem)" }}>
               Start a project
-            </h2>
+            </Heading>
             <p className="lede" style={{ marginTop: "1.1rem", maxWidth: "28rem" }}>
               Choose the service, answer the questions that belong to it, and send the brief. A proposal follows only after the message is received.
             </p>

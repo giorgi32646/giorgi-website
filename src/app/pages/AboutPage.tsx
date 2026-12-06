@@ -49,7 +49,7 @@ export function AboutPage() {
     <div style={{ paddingTop: "72px" }}>
       <Seo page={pageByPath("/about")!} />
 
-      <AboutSection />
+      <AboutSection asPageTitle />
 
       <section className="studio-section">
         <div className="studio-wrap">

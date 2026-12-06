@@ -26,12 +26,12 @@ export function Seo({ page }: { page: PageSeo }) {
       <link rel="canonical" href={url} />
       <meta property="og:type" content="website" />
       <meta property="og:url" content={url} />
-      <meta property="og:title" content={page.title} />
-      <meta property="og:description" content={page.description} />
+      <meta property="og:title" content={page.ogTitle ?? page.title} />
+      <meta property="og:description" content={page.ogDescription ?? page.description} />
       <meta property="og:image" content={OG_IMAGE} />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content={page.title} />
-      <meta name="twitter:description" content={page.description} />
+      <meta name="twitter:title" content={page.ogTitle ?? page.title} />
+      <meta name="twitter:description" content={page.ogDescription ?? page.description} />
       <meta name="twitter:image" content={OG_IMAGE} />
     </Helmet>
   );

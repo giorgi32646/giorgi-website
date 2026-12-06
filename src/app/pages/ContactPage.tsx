@@ -34,7 +34,7 @@ export function ContactPage() {
     <div style={{ paddingTop: "72px" }}>
       <Seo page={pageByPath("/contact")!} />
 
-      <ContactSection />
+      <ContactSection asPageTitle />
 
       <section className="studio-section">
         <div className="studio-wrap">

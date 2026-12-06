@@ -5,7 +5,7 @@ export const SITE = "https://www.giorgilortkipanidze.online";
 export const OG_IMAGE = `${SITE}/og.png`;
 
 const HOME_DESCRIPTION =
-  "The Giorgi Lortki designs, engineers, and delivers digital products — websites, software, mobile apps, marketplaces, and enterprise systems.";
+  "We design brands and build websites, apps and software, from first idea to launch. Landing pages from $1,000. Book a call.";
 
 export type SeoLink = { href: string; label: string };
 
@@ -13,6 +13,8 @@ export type PageSeo = {
   path: string;
   title: string;
   description: string;
+  ogTitle?: string;
+  ogDescription?: string;
   h1: string;
   robots?: string;
   jsonLd: Record<string, unknown>;
@@ -39,6 +41,24 @@ function absolute(path: string) {
   return path === "/" ? `${SITE}/` : `${SITE}${path}`;
 }
 
+const SAME_AS = [
+  "https://x.com/Thegiorgilortki",
+  "https://www.facebook.com/profile.php?id=61580678950143",
+  "https://www.instagram.com/thegiorgilortki",
+];
+
+function organization() {
+  return {
+    "@type": "Organization",
+    "@id": `${SITE}/#organization`,
+    name: "The Giorgi Lortki",
+    url: `${SITE}/`,
+    logo: `${SITE}/favicon.svg`,
+    email: "thegiorgilortki@gmail.com",
+    sameAs: SAME_AS,
+  };
+}
+
 function business() {
   return {
     "@type": "ProfessionalService",
@@ -53,11 +73,7 @@ function business() {
       addressLocality: "Tbilisi",
       addressCountry: "GE",
     },
-    sameAs: [
-      "https://x.com/Thegiorgilortki",
-      "https://www.facebook.com/profile.php?id=61580678950143",
-      "https://www.instagram.com/thegiorgilortki",
-    ],
+    sameAs: SAME_AS,
   };
 }
 
@@ -77,10 +93,12 @@ function page(input: Omit<PageSeo, "links" | "jsonLd"> & { links?: SeoLink[]; js
 const STATIC: PageSeo[] = [
   page({
     path: "/",
-    title: "The Giorgi Lortki | Premium Digital Product Studio",
+    title: "The Giorgi Lortki | Brand, Web and App Studio",
     description: HOME_DESCRIPTION,
+    ogTitle: "Brand, websites and apps from one studio",
+    ogDescription: "Strategy, design and engineering in one team. Landing pages from $1,000. Web and mobile apps from $5,000.",
     h1: "We design. We engineer. We deliver.",
-    jsonLd: { "@context": "https://schema.org", ...business() },
+    jsonLd: { "@context": "https://schema.org", "@graph": [organization(), business()] },
     links: CATEGORIES.filter((category) => category.slug !== "additional").map((category) => ({
       href: `/services/${category.slug}`,
       label: category.title,
@@ -89,6 +107,8 @@ const STATIC: PageSeo[] = [
   page({
     path: "/services",
     title: "Services & Solutions | The Giorgi Lortki",
+    ogTitle: "Services and prices | The Giorgi Lortki",
+    ogDescription: "Brand, websites, apps, AI and software. See what each service includes and its price range.",
     description: "Digital product design and engineering, from a premium website to enterprise platforms. Indicative ranges from $1,000 to $400,000+. Every project is a custom quote.",
     h1: "Services and solutions",
     jsonLd: {
@@ -109,6 +129,8 @@ const STATIC: PageSeo[] = [
   page({
     path: "/work",
     title: "Selected Work | The Giorgi Lortki",
+    ogTitle: "Selected work by The Giorgi Lortki",
+    ogDescription: "Products we designed and built from zero to production.",
     description: "Own products designed and built from zero to production — Universal Drone OS, RedFlag.ai, and SecureShare.",
     h1: "Products designed and built",
     jsonLd: { "@context": "https://schema.org", "@type": "CollectionPage", name: "Selected work", url: absolute("/work"), about: business() },
@@ -116,6 +138,8 @@ const STATIC: PageSeo[] = [
   page({
     path: "/portfolio",
     title: "Portfolio | The Giorgi Lortki",
+    ogTitle: "The Giorgi Lortki portfolio",
+    ogDescription: "SaaS, interface and brand projects, designed and built end to end.",
     description: "SaaS products, interface design, and brand work designed and built end to end. Browse the project archive.",
     h1: "Portfolio",
     jsonLd: { "@context": "https://schema.org", "@type": "CollectionPage", name: "Portfolio", url: absolute("/portfolio"), about: business() },
@@ -123,6 +147,8 @@ const STATIC: PageSeo[] = [
   page({
     path: "/about",
     title: "About | The Giorgi Lortki",
+    ogTitle: "About The Giorgi Lortki",
+    ogDescription: "One studio for design and engineering. Based in Tbilisi, working worldwide.",
     description: "A designer-developer studio in Tbilisi. Creative direction, interface design, and frontend engineering in one practice.",
     h1: "A designer who builds the work",
     jsonLd: { "@context": "https://schema.org", ...business() },
@@ -130,6 +156,8 @@ const STATIC: PageSeo[] = [
   page({
     path: "/contact",
     title: "Contact | The Giorgi Lortki",
+    ogTitle: "Start a project with The Giorgi Lortki",
+    ogDescription: "Send a short brief. We reply within one weekday with next steps.",
     description: "Start a project with The Giorgi Lortki. Tell us the product, the budget range, and the timeline. Replies within one weekday.",
     h1: "Start a project",
     jsonLd: { "@context": "https://schema.org", "@type": "ContactPage", name: "Contact", url: absolute("/contact"), about: business() },
@@ -137,6 +165,8 @@ const STATIC: PageSeo[] = [
   page({
     path: "/book",
     title: "Book a Call | The Giorgi Lortki",
+    ogTitle: "Book a 30-minute call with The Giorgi Lortki",
+    ogDescription: "Talk through your project. You get a written scope and a quote after the call.",
     description: "Book a 30-minute intro call to discuss the product, the constraints, and whether the studio is the right fit.",
     h1: "Book a call",
     jsonLd: { "@context": "https://schema.org", "@type": "ContactPage", name: "Book a call", url: absolute("/book"), about: business() },

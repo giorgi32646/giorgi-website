@@ -12,16 +12,17 @@ const STATS = [
   { value: "100%", label: "Remote-native" },
 ];
 
-export function AboutSection() {
+export function AboutSection({ asPageTitle = false }: { asPageTitle?: boolean }) {
+  const Heading = asPageTitle ? "h1" : "h2";
   return (
     <section id="about" aria-labelledby="about-heading" className="studio-section rule-top">
       <div className="studio-wrap">
         <div className="grid lg:grid-cols-12" style={{ gap: "2.5rem" }}>
           <motion.div className="lg:col-span-7" initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.45 }}>
             <p className="kicker">04 — About</p>
-            <h2 id="about-heading" className="display" style={{ fontSize: "clamp(2.1rem, 4.5vw, 3.6rem)", maxWidth: "14ch" }}>
+            <Heading id="about-heading" className="display" style={{ fontSize: "clamp(2.1rem, 4.5vw, 3.6rem)", maxWidth: "14ch" }}>
               A designer who builds the work
-            </h2>
+            </Heading>
             <p className="lede" style={{ marginTop: "1.25rem" }}>
               The Giorgi Lortki is an independent digital studio led by a designer-developer. Creative direction, interface, and frontend engineering stay in one practice.
             </p>

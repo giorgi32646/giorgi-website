@@ -138,6 +138,8 @@ function ThumbnailArea({ project }: { project: PortfolioProject }) {
         <img
           src={project.thumbnailImage}
           alt={project.title}
+          loading="lazy"
+          decoding="async"
           onError={() => setImgFailed(true)}
           style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
         />

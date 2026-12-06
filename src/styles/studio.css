@@ -5,7 +5,7 @@
   --ink: #f3f0fa;
   --ink-soft: #cfc8e2;
   --muted: #9c94b8;
-  --faint: #655d84;
+  --faint: #8a82a8; /* 5.5:1 on --paper, passes AA */
   --line: rgba(220, 205, 255, 0.12);
   --line-strong: rgba(220, 205, 255, 0.28);
   --accent: #d36cf2;

@@ -477,3 +477,34 @@ body {
     transition: none;
   }
 }
+
+.form-more {
+  border-top: 1px solid var(--line);
+  padding-top: 0.9rem;
+}
+
+.form-more > summary {
+  cursor: pointer;
+  color: var(--ink);
+  font-weight: 560;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  list-style: none;
+}
+
+.form-more > summary::-webkit-details-marker {
+  display: none;
+}
+
+.form-more > summary::before {
+  content: "+";
+  color: var(--accent);
+  font-family: var(--font-mono);
+  width: 1ch;
+}
+
+.form-more[open] > summary::before {
+  content: "−";
+}

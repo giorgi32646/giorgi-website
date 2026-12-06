@@ -7,7 +7,7 @@ export function WorkPage() {
     <div style={{ paddingTop: "72px" }}>
       <Seo page={pageByPath("/work")!} />
 
-      <WorkSection />
+      <WorkSection asPageTitle />
     </div>
   );
 }

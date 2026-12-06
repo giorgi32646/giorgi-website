@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router";
+import { CASE_STUDIES, filled } from "../../lib/proof";
 
 const PROJECTS = [
   {
@@ -32,19 +33,39 @@ const PROJECTS = [
   },
 ];
 
-export function WorkSection() {
+export function WorkSection({ asPageTitle = false }: { asPageTitle?: boolean }) {
+  const Heading = asPageTitle ? "h1" : "h2";
+  const caseStudies = filled(CASE_STUDIES);
   return (
     <section id="work" aria-labelledby="work-heading" className="studio-section" style={{ paddingTop: "3rem" }}>
       <div className="studio-wrap">
         <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.45 }}>
-          <p className="kicker">01 — Selected work</p>
-          <h2 id="work-heading" className="display" style={{ fontSize: "clamp(2.1rem, 4.5vw, 3.6rem)" }}>
-            Products designed and built
-          </h2>
+          <p className="kicker">02 — Selected work</p>
+          <Heading id="work-heading" className="display" style={{ fontSize: "clamp(2.1rem, 4.5vw, 3.6rem)" }}>
+            Selected work
+          </Heading>
           <p className="lede" style={{ marginTop: "0.9rem", maxWidth: "36rem" }}>
-            Own products, taken from zero to production. The same standard applied to client work.
+            Products we took from zero to production. We apply the same standard to client work.
           </p>
         </motion.div>
+
+        {caseStudies.length > 0 && (
+          <div className="grid md:grid-cols-3" style={{ gap: "0.9rem", marginTop: "2.5rem" }}>
+            {caseStudies.map((study) => (
+              <article key={study.name} style={{ border: "1px solid var(--line)", display: "flex", flexDirection: "column" }}>
+                <img src={study.image} alt={study.imageAlt} loading="lazy" decoding="async" width={1200} height={750} style={{ width: "100%", height: "auto", aspectRatio: "16 / 10", objectFit: "cover", display: "block" }} />
+                <div style={{ padding: "1.1rem", display: "flex", flexDirection: "column", gap: "0.6rem", flex: 1 }}>
+                  <h3 className="display" style={{ fontSize: "1.45rem" }}>{study.name}</h3>
+                  <p className="lede" style={{ fontSize: "0.98rem" }}>{study.result}</p>
+                  <a href={study.href} className="inline-flex items-center gap-1.5" style={{ marginTop: "auto", color: "var(--ink)", fontWeight: 560, textDecoration: "underline", textUnderlineOffset: "4px", textDecorationColor: "var(--accent)" }}>
+                    Read case study <ArrowUpRight size={15} aria-hidden="true" />
+                    <span className="sr-only">: {study.name}</span>
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
 
         <div style={{ marginTop: "2.5rem", borderTop: "1px solid var(--line-strong)" }}>
           {PROJECTS.map((project, i) => (

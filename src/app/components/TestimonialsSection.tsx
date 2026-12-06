@@ -1,192 +1,30 @@
-import { motion } from "motion/react";
+import { TESTIMONIALS, filled } from "../../lib/proof";
 
-const TESTIMONIALS = [
-  {
-    id: 1,
-    quote:
-      "Giorgi delivered our entire design system in three weeks — what I expected to take months. Every component was production-ready on day one. The handoff was flawless.",
-    name: "Mark T.",
-    role: "CTO, RedFlag.ai",
-    initials: "MT",
-  },
-  {
-    id: 2,
-    quote:
-      "We hired Giorgi to redesign our drone OS interface and he shipped the designs and the React implementation. It saved us two full-time positions and six months of back-and-forth.",
-    name: "Sarah K.",
-    role: "Product Lead, Universal Drone OS",
-    initials: "SK",
-  },
-  {
-    id: 3,
-    quote:
-      "Best freelance engagement I've ever managed. Crystal-clear communication, stunning output, zero revision hell. We went live on schedule.",
-    name: "David M.",
-    role: "CEO, SecureShare",
-    initials: "DM",
-  },
-];
-
-const FADE_UP = {
-  initial: { opacity: 0, y: 28 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: "-80px" },
-};
-
+// Hidden until at least one real testimonial is filled in src/lib/proof.ts.
 export function TestimonialsSection() {
+  const testimonials = filled(TESTIMONIALS);
+  if (testimonials.length === 0) return null;
+
   return (
-    <section
-      id="testimonials"
-      aria-labelledby="testimonials-heading"
-      style={{
-        background: "linear-gradient(180deg, #07051a 0%, #0B1018 50%, #07051a 100%)",
-        padding: "96px 0 112px",
-      }}
-    >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        {/* Header */}
-        <motion.div
-          {...FADE_UP}
-          transition={{ duration: 0.55 }}
-          className="mb-14 text-center"
-        >
-          <p
-            style={{
-              color: "#d36cf2",
-              fontSize: "0.75rem",
-              fontWeight: 600,
-              letterSpacing: "0.18em",
-              textTransform: "uppercase",
-              fontFamily: "'DM Sans', sans-serif",
-              marginBottom: "12px",
-            }}
-          >
-            Testimonials
-          </p>
-          <h2
-            id="testimonials-heading"
-            style={{
-              fontFamily: "'Syne', sans-serif",
-              fontWeight: 800,
-              color: "#ffffff",
-              fontSize: "clamp(1.75rem, 4vw, 2.75rem)",
-              letterSpacing: "-0.02em",
-              lineHeight: 1.15,
-              margin: 0,
-            }}
-          >
-            What clients say
-          </h2>
-        </motion.div>
-
-        {/* Cards */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {TESTIMONIALS.map((t, i) => (
-            <motion.figure
-              key={t.id}
-              {...FADE_UP}
-              transition={{ duration: 0.55, delay: i * 0.1 }}
-              aria-label={`Testimonial from ${t.name}, ${t.role}`}
-              style={{
-                background: "rgba(255,255,255,0.03)",
-                border: "1px solid rgba(255,255,255,0.08)",
-                borderRadius: "18px",
-                padding: "clamp(24px, 4vw, 32px)",
-                margin: 0,
-                transition: "border-color 0.25s, background 0.25s",
-              }}
-              onMouseEnter={(e) => {
-                (e.currentTarget as HTMLElement).style.borderColor = "rgba(211, 108, 242,0.2)";
-                (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.045)";
-              }}
-              onMouseLeave={(e) => {
-                (e.currentTarget as HTMLElement).style.borderColor = "rgba(255,255,255,0.08)";
-                (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.03)";
-              }}
-            >
-              {/* Quote mark */}
-              <div
-                aria-hidden="true"
-                style={{
-                  fontFamily: "Georgia, serif",
-                  fontSize: "3rem",
-                  lineHeight: 1,
-                  color: "#d36cf2",
-                  opacity: 0.5,
-                  marginBottom: "12px",
-                  userSelect: "none",
-                }}
-              >
-                "
-              </div>
-
-              <blockquote
-                style={{ margin: 0 }}
-              >
-                <p
-                  style={{
-                    color: "#8A93A6",
-                    fontSize: "0.9rem",
-                    lineHeight: 1.75,
-                    fontFamily: "'DM Sans', sans-serif",
-                    margin: 0,
-                  }}
-                >
-                  {t.quote}
-                </p>
+    <section id="testimonials" aria-labelledby="testimonials-heading" className="studio-section" style={{ paddingTop: 0 }}>
+      <div className="studio-wrap">
+        <h2 id="testimonials-heading" className="display" style={{ fontSize: "clamp(2rem, 4vw, 3rem)" }}>
+          What clients say
+        </h2>
+        <div className="grid md:grid-cols-3" style={{ gap: "0.9rem", marginTop: "1.5rem" }}>
+          {testimonials.map((item) => (
+            <figure key={item.name} style={{ margin: 0, borderTop: "1px solid var(--line-strong)", paddingTop: "1.1rem", display: "flex", flexDirection: "column", gap: "1rem" }}>
+              <blockquote className="lede" style={{ margin: 0, fontSize: "1.02rem", color: "var(--ink)" }}>
+                “{item.quote}”
               </blockquote>
-
-              <figcaption
-                className="flex items-center gap-3 mt-6"
-              >
-                <div
-                  style={{
-                    width: "38px",
-                    height: "38px",
-                    borderRadius: "50%",
-                    background: "rgba(211, 108, 242,0.15)",
-                    border: "1px solid rgba(211, 108, 242,0.3)",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    flexShrink: 0,
-                  }}
-                  aria-hidden="true"
-                >
-                  <span
-                    style={{
-                      color: "#d36cf2",
-                      fontSize: "0.75rem",
-                      fontWeight: 700,
-                      fontFamily: "'Syne', sans-serif",
-                    }}
-                  >
-                    {t.initials}
-                  </span>
-                </div>
-                <div>
-                  <div
-                    style={{
-                      color: "#ffffff",
-                      fontSize: "0.875rem",
-                      fontWeight: 600,
-                      fontFamily: "'DM Sans', sans-serif",
-                    }}
-                  >
-                    {t.name}
-                  </div>
-                  <div
-                    style={{
-                      color: "#8A93A6",
-                      fontSize: "0.775rem",
-                      fontFamily: "'DM Sans', sans-serif",
-                    }}
-                  >
-                    {t.role}
-                  </div>
-                </div>
+              <figcaption style={{ marginTop: "auto", display: "flex", alignItems: "center", gap: "0.8rem" }}>
+                <img src={item.logo} alt={`${item.company} logo`} loading="lazy" decoding="async" width={40} height={40} style={{ width: 40, height: 40, objectFit: "contain", flexShrink: 0 }} />
+                <span>
+                  <strong style={{ display: "block", color: "var(--ink)" }}>{item.name}</strong>
+                  <span style={{ color: "var(--muted)", fontSize: "0.9rem" }}>{item.role}, {item.company}</span>
+                </span>
               </figcaption>
-            </motion.figure>
+            </figure>
           ))}
         </div>
       </div>

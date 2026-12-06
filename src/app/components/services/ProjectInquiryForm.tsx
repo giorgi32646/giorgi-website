@@ -133,8 +133,10 @@ export function ProjectInquiryForm({
       return;
     }
 
-    const answerLines = questions.map((question) => `${question.label}: ${extras[question.id] || ""}`);
-    const payload = {
+    const answerLines = questions
+      .filter((question) => extras[question.id]?.trim())
+      .map((question) => `${question.label}: ${extras[question.id].trim()}`);
+    const fullPayload = {
       name: fields.name.trim(),
       email: fields.email.trim(),
       company: fields.company.trim(),
@@ -149,6 +151,8 @@ export function ProjectInquiryForm({
       serviceAnswers: answerLines.join("\n"),
       _subject: `Project inquiry — ${service?.name ?? "New project"}`,
     };
+    // Optional "More details" fields are often blank; leave them out so the email only lists what was answered.
+    const payload = Object.fromEntries(Object.entries(fullPayload).filter(([, value]) => value !== ""));
 
     setStatus("sending");
     try {

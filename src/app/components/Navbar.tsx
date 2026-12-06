@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router";
 import { motion, AnimatePresence } from "motion/react";
 import { Menu, X } from "lucide-react";
+import { track } from "../../lib/analytics";
 
 const NAV_LINKS = [
   { label: "Work", href: "/work" },
@@ -133,7 +134,7 @@ export function Navbar() {
 
           <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
             {!isMobile && (
-              <Link to="/book" className="btn btn-ink" style={{ minHeight: "42px", padding: "0.55rem 0.95rem" }}>
+              <Link to="/book" onClick={() => track("click_book_call", { location: "nav" })} className="btn btn-ink" style={{ minHeight: "42px", padding: "0.55rem 0.95rem" }}>
                 Book a call
               </Link>
             )}
@@ -202,7 +203,7 @@ export function Navbar() {
                     {link.label}
                   </Link>
                 ))}
-                <Link to="/book" onClick={() => setMobileOpen(false)} className="btn btn-ink" style={{ marginTop: "1.5rem" }}>
+                <Link to="/book" onClick={() => { setMobileOpen(false); track("click_book_call", { location: "mobile_nav" }); }} className="btn btn-ink" style={{ marginTop: "1.5rem" }}>
                   Book a call
                 </Link>
                 <p className="kicker" style={{ marginTop: "auto", paddingTop: "2rem", marginBottom: 0 }}>

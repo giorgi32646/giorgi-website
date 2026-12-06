@@ -200,15 +200,6 @@ export const WHY = [
   { title: "Clear commercial language", body: "You can see the service, the complexity, what a level includes, and how to request a custom quote." },
 ];
 
-export const SERVICES_FAQ = [
-  { q: "Are the prices fixed?", a: PRICE_DISCLAIMER },
-  { q: "Can a project start as a website and grow into a product?", a: "Yes. A marketing site, a portal, and a full platform are scoped as different products. We can start with the first release and plan the next one separately." },
-  { q: "Do you only design, or do you also engineer?", a: "Both. UI/UX can be commissioned on its own. Most engagements include design and engineering for the agreed scope." },
-  { q: "What is included before a contract?", a: "A conversation about the product, the users, and the constraints, followed by a written scope and a custom quote. Discovery for large systems is part of the proposal, not an informal promise." },
-  { q: "How are enterprise projects quoted?", a: "Enterprise work needs technical discovery, architecture planning, and a custom proposal. The published bands show the level of investment, not a package you can buy off the page." },
-  { q: "Can additional services be hired on their own?", a: "Yes. Strategy, audits, redesign, integrations, performance, security, maintenance, and support can stand alone or sit inside a larger build." },
-];
-
 const webTiers = {
   landing: [
     tier("Starter", "$1,000–$2,000", "A single page for one offer, ready to publish.", ["One responsive page.", "A clear enquiry or conversion path.", "Basic on-page structure for search."]),

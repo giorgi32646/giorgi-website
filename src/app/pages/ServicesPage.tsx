@@ -1,11 +1,11 @@
 import { Link } from "react-router";
 import { Seo } from "../components/Seo";
 import { pageByPath } from "../../lib/seo";
-import { CATEGORIES, PRICE_DISCLAIMER, PRIMARY_CATEGORIES, SERVICES_FAQ, STACK, WHY, serviceBySlug } from "../../lib/services-catalog";
+import { CATEGORIES, PRICE_DISCLAIMER, PRIMARY_CATEGORIES, STACK, WHY, serviceBySlug } from "../../lib/services-catalog";
 import { CategoryCard } from "../components/services/CategoryCard";
 import { ServiceCard } from "../components/services/ServiceCard";
 import { ProcessTimeline } from "../components/services/ProcessTimeline";
-import { FAQAccordion } from "../components/services/FAQAccordion";
+import { FaqSection } from "../components/FaqSection";
 import { ProjectInquiryForm } from "../components/services/ProjectInquiryForm";
 import { FeatureList } from "../components/services/FeatureList";
 
@@ -152,17 +152,7 @@ export function ServicesPage() {
         </section>
       )}
 
-      <section className="studio-section" aria-labelledby="faq-heading">
-        <div className="studio-wrap grid lg:grid-cols-12" style={{ gap: "2rem" }}>
-          <div className="lg:col-span-4">
-            <p className="kicker">FAQ</p>
-            <h2 id="faq-heading" className="display" style={{ fontSize: "clamp(2rem, 4vw, 3rem)" }}>Common questions</h2>
-          </div>
-          <div className="lg:col-span-8">
-            <FAQAccordion items={SERVICES_FAQ} />
-          </div>
-        </div>
-      </section>
+      <FaqSection />
 
       <section id="inquire" className="studio-section" style={{ paddingTop: 0 }} aria-labelledby="inquiry-heading">
         <div className="studio-wrap grid lg:grid-cols-12" style={{ gap: "2rem" }}>

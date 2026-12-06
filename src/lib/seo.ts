@@ -1,4 +1,5 @@
 import { CATEGORIES } from "./services-catalog.ts";
+import { faqJsonLd } from "./faq.ts";
 
 export const SITE = "https://www.giorgilortkipanidze.online";
 export const OG_IMAGE = `${SITE}/og.png`;
@@ -92,11 +93,16 @@ const STATIC: PageSeo[] = [
     h1: "Services and solutions",
     jsonLd: {
       "@context": "https://schema.org",
-      "@type": "CollectionPage",
-      name: "Services and solutions",
-      url: absolute("/services"),
-      isPartOf: { "@type": "WebSite", name: "The Giorgi Lortki", url: `${SITE}/` },
-      about: business(),
+      "@graph": [
+        {
+          "@type": "CollectionPage",
+          name: "Services and solutions",
+          url: absolute("/services"),
+          isPartOf: { "@type": "WebSite", name: "The Giorgi Lortki", url: `${SITE}/` },
+          about: business(),
+        },
+        faqJsonLd(),
+      ],
     },
     links: CATEGORIES.map((category) => ({ href: `/services/${category.slug}`, label: category.title })),
   }),

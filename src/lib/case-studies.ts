@@ -37,8 +37,8 @@ export const CASE_STUDY_PAGES: CaseStudyPage[] = [
       "I explored 3 directions, then built 2 in full: Dark Widgets and Lime Sport. Each has about 50 screens and 11 components.",
     result: "A complete, comparable design for both styles, ready to hand to a developer. Concept project, not a released app.",
     role: "Solo UI/UX designer. Figma.",
-    credits: "Exercise photos: free-exercise-db (Unlicense). Photos generated with Figma AI. Concept project.",
-    creditsLink: { label: "free-exercise-db", url: "https://github.com/yuhonas/free-exercise-db" },
+    credits: "Exercise photos: free-exercise-db (Unlicense), https://github.com/yuhonas/free-exercise-db. Photos generated with Figma AI. Concept project.",
+    creditsLink: { label: "https://github.com/yuhonas/free-exercise-db", url: "https://github.com/yuhonas/free-exercise-db" },
     // Captions are the slide headings from Giorgi's own deck.
     images: [
       { caption: "Cover: a workout tracker with an AI coach.", alt: "Forge cover slide on a dark green background with three phone screens: workouts with a body weight card, a home screen with today's Full Body plan, and an active Bench Press workout." },

@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { OG_IMAGE, absolute, allIndexablePages, notFoundSeo } from "../src/lib/seo.ts";
+import { CASE_STUDY_PAGES, caseStudyAlt, caseStudyImage } from "../src/lib/case-studies.ts";
 
 const project = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(project, "dist");
@@ -46,7 +47,34 @@ function crawlableRoot(page) {
   const links = page.links
     .map((link) => `<a href="${escapeHtml(link.href)}">${escapeHtml(link.label)}</a>`)
     .join(" ");
-  return `<div id="root"><header><nav aria-label="Main">${links}</nav></header><main><h1>${escapeHtml(page.h1)}</h1><p>${escapeHtml(page.description)}</p></main></div>`;
+  return `<div id="root"><header><nav aria-label="Main">${links}</nav></header><main>${mainHtml(page)}</main></div>`;
+}
+
+// Case study pages get their full content in the static HTML, from the same data the React page renders.
+function mainHtml(page) {
+  if (page.path === "/case-studies") {
+    const cards = CASE_STUDY_PAGES.map(
+      (s) => `<article><img src="${caseStudyImage(s.slug, 1)}" alt="${escapeHtml(caseStudyAlt(s, 0))}" width="1600" height="900" loading="lazy" /><h2>${escapeHtml(s.h1)}</h2><p>${escapeHtml(s.summary)}</p><a href="/case-studies/${s.slug}">Read case study<span class="sr-only">: ${escapeHtml(s.name)}</span></a></article>`,
+    ).join("");
+    return `<h1>${escapeHtml(page.h1)}</h1>${cards}`;
+  }
+  const study = CASE_STUDY_PAGES.find((s) => page.path === `/case-studies/${s.slug}`);
+  if (!study) return `<h1>${escapeHtml(page.h1)}</h1><p>${escapeHtml(page.description)}</p>`;
+  const sections = [["Problem", study.problem], ["Solution", study.solution], ["Result", study.result]]
+    .map(([heading, body]) => `<section><h2>${heading}</h2><p>${escapeHtml(body)}</p></section>`)
+    .join("");
+  const figures = study.images
+    .map(
+      (image, i) =>
+        `<figure><img src="${caseStudyImage(study.slug, i + 1)}" alt="${escapeHtml(caseStudyAlt(study, i))}" width="1600" height="900" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} />${image.caption ? `<figcaption>${escapeHtml(image.caption)}</figcaption>` : ""}</figure>`,
+    )
+    .join("");
+  const link = study.creditsLink;
+  const credits = link
+    ? escapeHtml(study.credits).replace(escapeHtml(link.label), `<a href="${escapeHtml(link.url)}">${escapeHtml(link.label)}</a>`)
+    : escapeHtml(study.credits);
+  const behance = study.behance ? ` <a href="${escapeHtml(study.behance)}">View on Behance</a>` : "";
+  return `<article><p><a href="/case-studies">Case studies</a></p><h1>${escapeHtml(study.h1)}</h1><p>${escapeHtml(study.intro)}</p>${sections}${figures}<dl><dt>Role and tools</dt><dd>${escapeHtml(study.role)}</dd></dl><p><a href="/book">Book a call</a>${behance}</p><p>Credits: ${credits}</p></article>`;
 }
 
 function render(page, options) {
@@ -89,6 +117,13 @@ if (!services.includes("https://www.giorgilortkipanidze.online/services")) {
 }
 if (!readFileSync(join(dist, "sitemap.xml"), "utf8").includes("/services/additional/seo-analytics")) {
   throw new Error("Sitemap is missing service URLs.");
+}
+for (const study of CASE_STUDY_PAGES) {
+  const html = readFileSync(join(dist, "case-studies", study.slug, "index.html"), "utf8");
+  const missing = [study.problem, study.solution, study.result, study.role, "Book a call"].filter((text) => !html.includes(escapeHtml(text)));
+  if (missing.length || html.split(`/case-studies/${study.slug}/${study.slug}-`).length - 1 < 5) {
+    throw new Error(`Static HTML for /case-studies/${study.slug} is missing content: ${missing.join(" | ") || "images"}`);
+  }
 }
 if (!notFoundHtml.includes("noindex")) {
   throw new Error("404 page is missing noindex.");

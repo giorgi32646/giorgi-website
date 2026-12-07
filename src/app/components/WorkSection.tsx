@@ -1,6 +1,5 @@
 import { motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
-import { Link } from "react-router";
 import { CASE_STUDIES, filled } from "../../lib/proof";
 
 const PROJECTS = [
@@ -105,11 +104,6 @@ export function WorkSection({ asPageTitle = false }: { asPageTitle?: boolean }) 
           ))}
         </div>
 
-        <div style={{ marginTop: "2rem" }}>
-          <Link to="/portfolio" className="btn btn-line">
-            View full portfolio <ArrowUpRight size={15} aria-hidden="true" />
-          </Link>
-        </div>
       </div>
     </section>
   );

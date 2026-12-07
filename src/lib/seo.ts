@@ -29,7 +29,6 @@ const MAIN_LINKS: SeoLink[] = [
   { href: "/services", label: "Services" },
   { href: "/work", label: "Work" },
   { href: "/case-studies", label: "Case studies" },
-  { href: "/portfolio", label: "Portfolio" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
   { href: "/book", label: "Book a call" },
@@ -138,15 +137,6 @@ const STATIC: PageSeo[] = [
     description: "Own products designed and built from zero to production — Universal Drone OS, RedFlag.ai, and SecureShare.",
     h1: "Products designed and built",
     jsonLd: { "@context": "https://schema.org", "@type": "CollectionPage", name: "Selected work", url: absolute("/work"), about: business() },
-  }),
-  page({
-    path: "/portfolio",
-    title: "Portfolio | The Giorgi Lortki",
-    ogTitle: "The Giorgi Lortki portfolio",
-    ogDescription: "SaaS, interface and brand projects, designed and built end to end.",
-    description: "SaaS products, interface design, and brand work designed and built end to end. Browse the project archive.",
-    h1: "Portfolio",
-    jsonLd: { "@context": "https://schema.org", "@type": "CollectionPage", name: "Portfolio", url: absolute("/portfolio"), about: business() },
   }),
   page({
     path: "/about",

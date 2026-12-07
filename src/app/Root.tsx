@@ -7,11 +7,19 @@ import { trackPage } from "../lib/analytics";
 export function Root() {
   const { pathname, hash } = useLocation();
   const firstView = useRef(true);
+  const lastPathname = useRef<string | null>(null);
 
   useEffect(() => {
+    // A hash change on the same page scrolls with the CSS scroll-behavior; a new page jumps instantly.
+    const samePage = lastPathname.current === pathname;
+    lastPathname.current = pathname;
+    const behavior = samePage ? "auto" : "instant";
     const target = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
-    if (target) target.scrollIntoView({ behavior: "instant" });
-    else window.scrollTo({ top: 0, behavior: "instant" });
+    if (target) target.scrollIntoView({ behavior });
+    else if (!samePage || !hash) window.scrollTo({ top: 0, behavior });
+  }, [pathname, hash]);
+
+  useEffect(() => {
     if (firstView.current) {
       firstView.current = false;
       return;

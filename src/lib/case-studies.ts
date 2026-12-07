@@ -21,8 +21,6 @@ export type CaseStudyPage = {
   images: CaseStudyImage[]; // files: /case-studies/<slug>/<slug>-<n>.png
 };
 
-const blankImages = (): CaseStudyImage[] => Array.from({ length: 5 }, () => ({ caption: "", alt: "" }));
-
 export const CASE_STUDY_PAGES: CaseStudyPage[] = [
   {
     slug: "forge",
@@ -41,7 +39,14 @@ export const CASE_STUDY_PAGES: CaseStudyPage[] = [
     role: "Solo UI/UX designer. Figma.",
     credits: "Exercise photos: free-exercise-db (Unlicense). Photos generated with Figma AI. Concept project.",
     creditsLink: { label: "free-exercise-db", url: "https://github.com/yuhonas/free-exercise-db" },
-    images: blankImages(),
+    // Captions are the slide headings from Giorgi's own deck.
+    images: [
+      { caption: "Cover: a workout tracker with an AI coach.", alt: "Forge cover slide on a dark green background with three phone screens: workouts with a body weight card, a home screen with today's Full Body plan, and an active Bench Press workout." },
+      { caption: "Explorations: three directions, two survivors.", alt: "Three home screen styles side by side: Dark Widgets and Lime Sport marked as taken forward, and Light Glass marked as dropped." },
+      { caption: "Direction 1, Dark Widgets: numbers first.", alt: "Four monochrome screens in the Dark Widgets style: home, active workout, progress chart and AI coach chat." },
+      { caption: "Direction 2, Lime Sport: energy and focus.", alt: "The same four screens in the Lime Sport style with a lime accent: home, active workout, progress chart and AI coach chat." },
+      { caption: "Design system: one set of tokens, two themes.", alt: "Color tokens, type scale and corner radius for both themes, next to a list of the 11 reusable components." },
+    ],
   },
   {
     slug: "pinkomochi",
@@ -58,7 +63,14 @@ export const CASE_STUDY_PAGES: CaseStudyPage[] = [
     result: "About 50 screens designed in Figma, plus an Android project in development. Features shown are planned.",
     role: "Product and UI/UX design. Figma, Android (Kotlin, Jetpack Compose).",
     credits: "Mascot and screens designed by me. Font: Nunito. Concept and in development.",
-    images: blankImages(),
+    // Captions are the slide headings from Giorgi's own deck.
+    images: [
+      { caption: "Cover: a habit app that asks for proof.", alt: "Habit Tracker cover slide with the pink mascot app icon and three phone screens: photo proof of a book page, the home screen with a 12 day streak, and Instagram locked." },
+      { caption: "Core ideas: photo proof, app locking and an on-device coach.", alt: "Three phone screens: a camera detecting page 47 of a book, a locked Instagram screen with a sad mascot, and a chat with the on-device coach." },
+      { caption: "Visual system: soft, glassy, a little bit cute.", alt: "Color palette of pink, lavender, mint, ink and purple, the Nunito typeface, and the Home, Streak celebration and App locked screens." },
+      { caption: "Photo proof: reading is checked, not trusted.", alt: "Five screens of the photo proof flow: add habit, photo proof, duplicate page, photo unreadable and how proof works." },
+      { caption: "AI coach: a coach that stays on your phone.", alt: "Five screens of the AI coach: model setup, coach chat, weekly plan, stats and weekly summary." },
+    ],
   },
 ];
 

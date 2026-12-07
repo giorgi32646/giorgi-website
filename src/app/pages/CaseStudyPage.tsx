@@ -50,8 +50,8 @@ export function CaseStudyPage() {
                   fetchPriority={i === 0 ? "high" : "auto"}
                   decoding="async"
                   width={1600}
-                  height={1000}
-                  style={{ width: "100%", height: "auto", aspectRatio: "16 / 10", objectFit: "contain", display: "block", border: "1px solid var(--line)" }}
+                  height={900}
+                  style={{ width: "100%", height: "auto", aspectRatio: "16 / 9", objectFit: "contain", display: "block", border: "1px solid var(--line)" }}
                 />
                 {image.caption && (
                   <figcaption className="lede" style={{ fontSize: "0.92rem", marginTop: "0.6rem" }}>{image.caption}</figcaption>

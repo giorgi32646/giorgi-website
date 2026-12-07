@@ -16,7 +16,7 @@ export function CaseStudiesSection({ asPageTitle = false }: { asPageTitle?: bool
         <div className="grid md:grid-cols-2" style={{ gap: "0.9rem", marginTop: "2.5rem" }}>
           {CASE_STUDY_PAGES.map((study) => (
             <article key={study.slug} style={{ border: "1px solid var(--line)", display: "flex", flexDirection: "column" }}>
-              <img src={caseStudyImage(study.slug, 1)} alt={caseStudyAlt(study, 0)} loading="lazy" decoding="async" width={1200} height={750} style={{ width: "100%", height: "auto", aspectRatio: "16 / 10", objectFit: "cover", display: "block" }} />
+              <img src={caseStudyImage(study.slug, 1)} alt={caseStudyAlt(study, 0)} loading="lazy" decoding="async" width={1600} height={900} style={{ width: "100%", height: "auto", aspectRatio: "16 / 9", objectFit: "cover", display: "block" }} />
               <div style={{ padding: "1.1rem", display: "flex", flexDirection: "column", gap: "0.6rem", flex: 1 }}>
                 <CardHeading className="display" style={{ fontSize: "1.45rem" }}>{study.h1}</CardHeading>
                 <p className="lede" style={{ fontSize: "0.98rem" }}>{study.summary}</p>

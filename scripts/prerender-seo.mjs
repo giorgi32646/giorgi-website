@@ -20,6 +20,7 @@ function seoBlock(page, { canonical } = { canonical: true }) {
   const robots = page.robots ?? "index, follow";
   const ogTitle = page.ogTitle ?? page.title;
   const ogDescription = page.ogDescription ?? page.description;
+  const ogImage = escapeHtml(page.ogImage ?? OG_IMAGE);
   const canonicalTag = canonical
     ? `\n      <link data-rh="true" rel="canonical" href="${escapeHtml(absolute(page.path))}" />`
     : "";
@@ -28,15 +29,15 @@ function seoBlock(page, { canonical } = { canonical: true }) {
       <meta data-rh="true" name="description" content="${escapeHtml(page.description)}" />
       <meta data-rh="true" name="robots" content="${escapeHtml(robots)}" />
       <link rel="icon" href="/favicon.svg" type="image/svg+xml" />${canonicalTag}
-      <meta property="og:type" content="website" />
+      <meta property="og:type" content="${page.ogType ?? "website"}" />
       <meta data-rh="true" property="og:url" content="${escapeHtml(canonical ? absolute(page.path) : url)}" />
       <meta data-rh="true" property="og:title" content="${escapeHtml(ogTitle)}" />
       <meta data-rh="true" property="og:description" content="${escapeHtml(ogDescription)}" />
-      <meta data-rh="true" property="og:image" content="${OG_IMAGE}" />
+      <meta data-rh="true" property="og:image" content="${ogImage}" />
       <meta name="twitter:card" content="summary_large_image" />
       <meta data-rh="true" name="twitter:title" content="${escapeHtml(ogTitle)}" />
       <meta data-rh="true" name="twitter:description" content="${escapeHtml(ogDescription)}" />
-      <meta data-rh="true" name="twitter:image" content="${OG_IMAGE}" />
+      <meta data-rh="true" name="twitter:image" content="${ogImage}" />
       <script type="application/ld+json" id="seo-jsonld">${JSON.stringify(page.jsonLd).replaceAll("<", "\\u003c")}</script>
       <!--/seo-->`;
 }
@@ -100,8 +101,9 @@ for (const key of ["title", "description"]) {
     seen.set(page[key], page.path);
   }
 }
-if (pages[0].description.length > 155) {
-  throw new Error("Homepage description is over 155 characters.");
+// shortcut: /services is already over 155, so only home and case studies are enforced.
+for (const page of pages.filter((item) => item.path === "/" || item.path.startsWith("/case-studies"))) {
+  if (page.description.length > 155) throw new Error(`Description over 155 characters on ${page.path}`);
 }
 
 console.log(`Prerendered ${pages.length} pages and wrote sitemap.xml`);

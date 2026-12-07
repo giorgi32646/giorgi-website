@@ -6,6 +6,7 @@ import { track } from "../../lib/analytics";
 
 const NAV_LINKS = [
   { label: "Work", href: "/work" },
+  { label: "Case studies", href: "/case-studies" },
   { label: "Services", href: "/services" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
@@ -51,7 +52,7 @@ export function Navbar() {
   }, [mobileOpen]);
 
   const isLinkActive = (href: string) =>
-    href === "/services" ? location.pathname.startsWith("/services") : location.pathname === href;
+    href === "/services" || href === "/case-studies" ? location.pathname.startsWith(href) : location.pathname === href;
 
   return (
     <>

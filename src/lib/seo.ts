@@ -1,5 +1,6 @@
 import { CATEGORIES } from "./services-catalog.ts";
 import { faqJsonLd } from "./faq.ts";
+import { CASE_STUDY_PAGES, caseStudyImage } from "./case-studies.ts";
 
 export const SITE = "https://www.giorgilortkipanidze.online";
 export const OG_IMAGE = `${SITE}/og.png`;
@@ -15,6 +16,8 @@ export type PageSeo = {
   description: string;
   ogTitle?: string;
   ogDescription?: string;
+  ogImage?: string;
+  ogType?: string;
   h1: string;
   robots?: string;
   jsonLd: Record<string, unknown>;
@@ -25,6 +28,7 @@ const MAIN_LINKS: SeoLink[] = [
   { href: "/", label: "Home" },
   { href: "/services", label: "Services" },
   { href: "/work", label: "Work" },
+  { href: "/case-studies", label: "Case studies" },
   { href: "/portfolio", label: "Portfolio" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
@@ -173,6 +177,47 @@ const STATIC: PageSeo[] = [
   }),
 ];
 
+function caseStudiesIndex(): PageSeo {
+  return page({
+    path: "/case-studies",
+    title: "Case Studies | The Giorgi Lortki",
+    description: "App design case studies: Forge, a workout app with an AI coach, and Pinkomochi, a habit tracker app.",
+    h1: "Case studies",
+    jsonLd: { "@context": "https://schema.org", "@type": "CollectionPage", name: "Case studies", url: absolute("/case-studies"), about: business() },
+    links: CASE_STUDY_PAGES.map((study) => ({ href: `/case-studies/${study.slug}`, label: study.name })),
+  });
+}
+
+function caseStudyPage(study: (typeof CASE_STUDY_PAGES)[number]): PageSeo {
+  const path = `/case-studies/${study.slug}`;
+  const image = `${SITE}${caseStudyImage(study.slug, 1)}`;
+  return page({
+    path,
+    title: study.title,
+    description: study.description,
+    ogImage: image,
+    ogType: "article",
+    h1: study.h1,
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: study.h1,
+      description: study.description,
+      image,
+      url: absolute(path),
+      mainEntityOfPage: absolute(path),
+      author: { "@type": "Person", name: "Giorgi Lortkipanidze", url: `${SITE}/about` },
+      publisher: organization(),
+    },
+    links: [{ href: "/case-studies", label: "Case studies" }],
+  });
+}
+
+export function caseStudySeo(slug: string) {
+  const study = CASE_STUDY_PAGES.find((item) => item.slug === slug);
+  return study ? caseStudyPage(study) : undefined;
+}
+
 function categoryPage(category: (typeof CATEGORIES)[number]): PageSeo {
   return page({
     path: `/services/${category.slug}`,
@@ -218,6 +263,8 @@ function detailPage(category: (typeof CATEGORIES)[number], service: (typeof cate
 export function allIndexablePages(): PageSeo[] {
   return [
     ...STATIC,
+    caseStudiesIndex(),
+    ...CASE_STUDY_PAGES.map(caseStudyPage),
     ...CATEGORIES.flatMap((category) => [categoryPage(category), ...category.services.map((service) => detailPage(category, service))]),
   ];
 }

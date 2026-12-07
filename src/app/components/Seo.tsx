@@ -24,15 +24,15 @@ export function Seo({ page }: { page: PageSeo }) {
       <meta name="description" content={page.description} />
       <meta name="robots" content={page.robots ?? "index, follow"} />
       <link rel="canonical" href={url} />
-      <meta property="og:type" content="website" />
+      <meta property="og:type" content={page.ogType ?? "website"} />
       <meta property="og:url" content={url} />
       <meta property="og:title" content={page.ogTitle ?? page.title} />
       <meta property="og:description" content={page.ogDescription ?? page.description} />
-      <meta property="og:image" content={OG_IMAGE} />
+      <meta property="og:image" content={page.ogImage ?? OG_IMAGE} />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={page.ogTitle ?? page.title} />
       <meta name="twitter:description" content={page.ogDescription ?? page.description} />
-      <meta name="twitter:image" content={OG_IMAGE} />
+      <meta name="twitter:image" content={page.ogImage ?? OG_IMAGE} />
     </Helmet>
   );
 }

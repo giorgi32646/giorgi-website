@@ -70,6 +70,11 @@ body {
   padding: 5.5rem 0 6rem;
 }
 
+/* Keeps anchor targets clear of the fixed 72px header. */
+section[id] {
+  scroll-margin-top: 72px;
+}
+
 .rule-top {
   border-top: 1px solid var(--line);
 }

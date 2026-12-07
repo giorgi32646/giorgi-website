@@ -101,7 +101,7 @@ const STATIC: PageSeo[] = [
     ogTitle: "Brand, websites and apps from one studio",
     ogDescription: "Strategy, design and engineering in one team. Landing pages from $1,000. Web and mobile apps from $5,000.",
     h1: "We design. We engineer. We deliver.",
-    jsonLd: { "@context": "https://schema.org", "@graph": [organization(), business()] },
+    jsonLd: { "@context": "https://schema.org", "@graph": [organization(), business(), faqJsonLd()] },
     links: CATEGORIES.filter((category) => category.slug !== "additional").map((category) => ({
       href: `/services/${category.slug}`,
       label: category.title,

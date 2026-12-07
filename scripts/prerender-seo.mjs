@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { OG_IMAGE, absolute, allIndexablePages, notFoundSeo } from "../src/lib/seo.ts";
 import { CASE_STUDY_PAGES, caseStudyAlt, caseStudyImage } from "../src/lib/case-studies.ts";
 import { PROJECTS, WORK_INTRO } from "../src/lib/work.ts";
+import { FAQ } from "../src/lib/faq.ts";
 
 const project = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(project, "dist");
@@ -58,7 +59,13 @@ function caseStudyCardsHtml(h) {
 }
 
 // Case study pages get their full content in the static HTML, from the same data the React page renders.
+function faqHtml() {
+  const items = FAQ.map(({ q, a }) => `<h3>${escapeHtml(q)}</h3><p>${escapeHtml(a)}</p>`).join("");
+  return `<section id="faq"><h2>Common questions</h2>${items}</section>`;
+}
+
 function mainHtml(page) {
+  if (page.path === "/") return `<h1>${escapeHtml(page.h1)}</h1><p>${escapeHtml(page.description)}</p>${faqHtml()}`;
   if (page.path === "/case-studies") return `<h1>${escapeHtml(page.h1)}</h1>${caseStudyCardsHtml("h2")}`;
   if (page.path === "/work") {
     const products = PROJECTS.map(
@@ -119,6 +126,10 @@ const home = readFileSync(join(dist, "index.html"), "utf8");
 const services = readFileSync(join(dist, "services", "index.html"), "utf8");
 if (home === services) {
   throw new Error("Homepage and services HTML are identical.");
+}
+const homeFaqMissing = FAQ.flatMap(({ q, a }) => [`<h3>${escapeHtml(q)}</h3>`, `<p>${escapeHtml(a)}</p>`]).filter((part) => !home.includes(part));
+if (homeFaqMissing.length || !home.includes('"@type":"FAQPage"')) {
+  throw new Error(`Homepage is missing FAQ content or FAQPage JSON-LD: ${homeFaqMissing.join(" | ")}`);
 }
 if (!services.includes("https://www.giorgilortkipanidze.online/services")) {
   throw new Error("Services canonical is missing.");

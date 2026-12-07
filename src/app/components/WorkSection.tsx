@@ -1,5 +1,7 @@
 import { motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
+import { Link } from "react-router";
+import { track } from "../../lib/analytics";
 import { PROJECTS, WORK_INTRO } from "../../lib/work";
 import { CaseStudyCards } from "./CaseStudiesSection";
 
@@ -39,14 +41,15 @@ export function WorkSection({ asPageTitle = false }: { asPageTitle?: boolean }) 
               <div>
                 <h3 className="display" style={{ fontSize: "clamp(1.8rem, 3vw, 2.6rem)" }}>{project.title}</h3>
                 <p className="lede" style={{ marginTop: "0.9rem", fontSize: "1rem", maxWidth: "38rem" }}>{project.description}</p>
-                <a
-                  href="mailto:thegiorgilortki@gmail.com"
+                <Link
+                  to="/book"
                   aria-label={`Ask Giorgi about ${project.title}`}
+                  onClick={() => track("click_book_call", { location: "work", project: project.id })}
                   className="inline-flex items-center gap-1.5"
                   style={{ marginTop: "1.1rem", color: "var(--ink)", fontWeight: 560, textDecoration: "underline", textUnderlineOffset: "4px", textDecorationColor: "var(--accent)" }}
                 >
                   Ask me about this project <ArrowUpRight size={15} aria-hidden="true" />
-                </a>
+                </Link>
               </div>
               <dl className="work-meta" style={{ margin: 0 }}>
                 <dt>Type</dt>

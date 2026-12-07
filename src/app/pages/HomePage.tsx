@@ -6,6 +6,7 @@ import { ServicesSection } from "../components/ServicesSection";
 import { TestimonialsSection } from "../components/TestimonialsSection";
 import { ApproachSection } from "../components/ApproachSection";
 import { AboutSection } from "../components/AboutSection";
+import { FaqSection } from "../components/FaqSection";
 import { ContactSection } from "../components/ContactSection";
 
 export function HomePage() {
@@ -18,6 +19,7 @@ export function HomePage() {
       <TestimonialsSection />
       <ApproachSection />
       <AboutSection />
+      <FaqSection />
       <ContactSection />
     </>
   );

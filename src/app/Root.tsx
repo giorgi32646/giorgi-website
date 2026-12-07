@@ -5,11 +5,13 @@ import { FooterSection } from "./components/FooterSection";
 import { trackPage } from "../lib/analytics";
 
 export function Root() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const firstView = useRef(true);
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "instant" });
+    const target = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
+    if (target) target.scrollIntoView({ behavior: "instant" });
+    else window.scrollTo({ top: 0, behavior: "instant" });
     if (firstView.current) {
       firstView.current = false;
       return;

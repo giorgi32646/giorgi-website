@@ -3,6 +3,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { OG_IMAGE, absolute, allIndexablePages, notFoundSeo } from "../src/lib/seo.ts";
 import { CASE_STUDY_PAGES, caseStudyAlt, caseStudyImage } from "../src/lib/case-studies.ts";
+import { PROJECTS, WORK_INTRO } from "../src/lib/work.ts";
 
 const project = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(project, "dist");
@@ -50,13 +51,20 @@ function crawlableRoot(page) {
   return `<div id="root"><header><nav aria-label="Main">${links}</nav></header><main>${mainHtml(page)}</main></div>`;
 }
 
+function caseStudyCardsHtml(h) {
+  return CASE_STUDY_PAGES.map(
+    (s) => `<article><img src="${caseStudyImage(s.slug, 0)}" alt="${escapeHtml(caseStudyAlt(s, 0))}" width="1600" height="900" loading="lazy" /><${h}>${escapeHtml(s.h1)}</${h}><p>${escapeHtml(s.summary)}</p><a href="/case-studies/${s.slug}">Read case study<span class="sr-only">: ${escapeHtml(s.name)}</span></a></article>`,
+  ).join("");
+}
+
 // Case study pages get their full content in the static HTML, from the same data the React page renders.
 function mainHtml(page) {
-  if (page.path === "/case-studies") {
-    const cards = CASE_STUDY_PAGES.map(
-      (s) => `<article><img src="${caseStudyImage(s.slug, 0)}" alt="${escapeHtml(caseStudyAlt(s, 0))}" width="1600" height="900" loading="lazy" /><h2>${escapeHtml(s.h1)}</h2><p>${escapeHtml(s.summary)}</p><a href="/case-studies/${s.slug}">Read case study<span class="sr-only">: ${escapeHtml(s.name)}</span></a></article>`,
+  if (page.path === "/case-studies") return `<h1>${escapeHtml(page.h1)}</h1>${caseStudyCardsHtml("h2")}`;
+  if (page.path === "/work") {
+    const products = PROJECTS.map(
+      (p) => `<article><h3>${escapeHtml(p.title)}</h3><p>${escapeHtml(p.description)}</p><dl><dt>Type</dt><dd>Own product · ${escapeHtml(p.category)}</dd><dt>Year</dt><dd>${escapeHtml(p.year)}</dd><dt>Stack</dt><dd>${escapeHtml(p.tags.join(", "))}</dd></dl></article>`,
     ).join("");
-    return `<h1>${escapeHtml(page.h1)}</h1>${cards}`;
+    return `<h1>${escapeHtml(page.h1)}</h1><p>${escapeHtml(WORK_INTRO)}</p>${caseStudyCardsHtml("h3")}${products}`;
   }
   const study = CASE_STUDY_PAGES.find((s) => page.path === `/case-studies/${s.slug}`);
   if (!study) return `<h1>${escapeHtml(page.h1)}</h1><p>${escapeHtml(page.description)}</p>`;
@@ -127,6 +135,9 @@ for (const study of CASE_STUDY_PAGES) {
     throw new Error(`Static HTML for /case-studies/${study.slug} is missing: ${missing.join(" | ")}`);
   }
 }
+const workHtml = readFileSync(join(dist, "work", "index.html"), "utf8");
+const workMissing = [...CASE_STUDY_PAGES.map((s) => `href="/case-studies/${s.slug}"`), ...PROJECTS.map((p) => escapeHtml(p.title))].filter((part) => !workHtml.includes(part));
+if (workMissing.length) throw new Error(`Static HTML for /work is missing: ${workMissing.join(" | ")}`);
 if (!notFoundHtml.includes("noindex")) {
   throw new Error("404 page is missing noindex.");
 }

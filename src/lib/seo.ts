@@ -180,7 +180,7 @@ function caseStudiesIndex(): PageSeo {
 
 function caseStudyPage(study: (typeof CASE_STUDY_PAGES)[number]): PageSeo {
   const path = `/case-studies/${study.slug}`;
-  const image = `${SITE}${caseStudyImage(study.slug, 1)}`;
+  const image = `${SITE}${caseStudyImage(study.slug, 0)}`;
   return page({
     path,
     title: study.title,

@@ -17,7 +17,7 @@ export type CaseStudyPage = {
   role: string;
   credits: string;
   creditsLink?: { label: string; url: string }; // label must appear in credits
-  behance?: string; // optional: "View on Behance" button shows only when set
+  behance?: string; // optional: "Full case study on Behance" button shows only when set
   images: CaseStudyImage[]; // files: /case-studies/<slug>/<slug>-<n>.png
 };
 
@@ -74,7 +74,8 @@ export const CASE_STUDY_PAGES: CaseStudyPage[] = [
   },
 ];
 
-export const caseStudyImage = (slug: string, n: number) => `/case-studies/${slug}/${slug}-${n}.png`;
+// Both helpers take the same 0-based position; file names start at 1 (forge-1.png).
+export const caseStudyImage = (slug: string, i: number) => `/case-studies/${slug}/${slug}-${i + 1}.png`;
 
 export const caseStudyAlt = (study: CaseStudyPage, i: number) =>
   study.images[i].alt || `${study.name} case study, image ${i + 1} of ${study.images.length}`;

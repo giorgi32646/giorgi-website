@@ -54,7 +54,7 @@ function crawlableRoot(page) {
 function mainHtml(page) {
   if (page.path === "/case-studies") {
     const cards = CASE_STUDY_PAGES.map(
-      (s) => `<article><img src="${caseStudyImage(s.slug, 1)}" alt="${escapeHtml(caseStudyAlt(s, 0))}" width="1600" height="900" loading="lazy" /><h2>${escapeHtml(s.h1)}</h2><p>${escapeHtml(s.summary)}</p><a href="/case-studies/${s.slug}">Read case study<span class="sr-only">: ${escapeHtml(s.name)}</span></a></article>`,
+      (s) => `<article><img src="${caseStudyImage(s.slug, 0)}" alt="${escapeHtml(caseStudyAlt(s, 0))}" width="1600" height="900" loading="lazy" /><h2>${escapeHtml(s.h1)}</h2><p>${escapeHtml(s.summary)}</p><a href="/case-studies/${s.slug}">Read case study<span class="sr-only">: ${escapeHtml(s.name)}</span></a></article>`,
     ).join("");
     return `<h1>${escapeHtml(page.h1)}</h1>${cards}`;
   }
@@ -66,14 +66,14 @@ function mainHtml(page) {
   const figures = study.images
     .map(
       (image, i) =>
-        `<figure><img src="${caseStudyImage(study.slug, i + 1)}" alt="${escapeHtml(caseStudyAlt(study, i))}" width="1600" height="900" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} />${image.caption ? `<figcaption>${escapeHtml(image.caption)}</figcaption>` : ""}</figure>`,
+        `<figure><img src="${caseStudyImage(study.slug, i)}" alt="${escapeHtml(caseStudyAlt(study, i))}" width="1600" height="900" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} />${image.caption ? `<figcaption>${escapeHtml(image.caption)}</figcaption>` : ""}</figure>`,
     )
     .join("");
   const link = study.creditsLink;
   const credits = link
     ? escapeHtml(study.credits).replace(escapeHtml(link.label), `<a href="${escapeHtml(link.url)}">${escapeHtml(link.label)}</a>`)
     : escapeHtml(study.credits);
-  const behance = study.behance ? ` <a href="${escapeHtml(study.behance)}">View on Behance</a>` : "";
+  const behance = study.behance ? ` <a href="${escapeHtml(study.behance)}">Full case study on Behance</a>` : "";
   return `<article><p><a href="/case-studies">Case studies</a></p><h1>${escapeHtml(study.h1)}</h1><p>${escapeHtml(study.intro)}</p>${sections}${figures}<dl><dt>Role and tools</dt><dd>${escapeHtml(study.role)}</dd></dl><p><a href="/book">Book a call</a>${behance}</p><p>Credits: ${credits}</p></article>`;
 }
 
@@ -120,9 +120,11 @@ if (!readFileSync(join(dist, "sitemap.xml"), "utf8").includes("/services/additio
 }
 for (const study of CASE_STUDY_PAGES) {
   const html = readFileSync(join(dist, "case-studies", study.slug, "index.html"), "utf8");
-  const missing = [study.problem, study.solution, study.result, study.role, "Book a call"].filter((text) => !html.includes(escapeHtml(text)));
-  if (missing.length || html.split(`/case-studies/${study.slug}/${study.slug}-`).length - 1 < 5) {
-    throw new Error(`Static HTML for /case-studies/${study.slug} is missing content: ${missing.join(" | ") || "images"}`);
+  const texts = [study.problem, study.solution, study.result, study.role, "Book a call"].map(escapeHtml);
+  const images = study.images.map((_, i) => `<img src="${caseStudyImage(study.slug, i)}"`);
+  const missing = [...texts, ...images].filter((part) => !html.includes(part));
+  if (missing.length) {
+    throw new Error(`Static HTML for /case-studies/${study.slug} is missing: ${missing.join(" | ")}`);
   }
 }
 if (!notFoundHtml.includes("noindex")) {

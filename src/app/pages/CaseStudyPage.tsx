@@ -44,7 +44,7 @@ export function CaseStudyPage() {
             {study.images.map((image, i) => (
               <figure key={i} style={{ margin: 0 }}>
                 <img
-                  src={caseStudyImage(study.slug, i + 1)}
+                  src={caseStudyImage(study.slug, i)}
                   alt={caseStudyAlt(study, i)}
                   loading={i === 0 ? "eager" : "lazy"}
                   fetchPriority={i === 0 ? "high" : "auto"}
@@ -71,7 +71,7 @@ export function CaseStudyPage() {
             </Link>
             {study.behance && (
               <a href={study.behance} target="_blank" rel="noopener noreferrer" className="btn btn-line">
-                View on Behance <ArrowUpRight size={15} aria-hidden="true" />
+                Full case study on Behance <ArrowUpRight size={15} aria-hidden="true" />
               </a>
             )}
           </div>
